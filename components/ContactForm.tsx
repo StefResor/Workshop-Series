@@ -5,9 +5,17 @@ import { FormEvent, useId, useState } from 'react'
 type ContactFormProps = {
   /** Workshop title from inquire CTA — emailed to admin only, not shown in UI. */
   workshopTitle?: string
+  /** Partner-page topic (`partner-weddings`) — emailed to admin only. */
+  topic?: string
+  /** Prefill the message (partner inquiry). */
+  defaultMessage?: string
 }
 
-export function ContactForm({ workshopTitle }: ContactFormProps) {
+export function ContactForm({
+  workshopTitle,
+  topic,
+  defaultMessage,
+}: ContactFormProps) {
   const [status, setStatus] = useState<'idle' | 'sending' | 'ok' | 'err'>('idle')
   const [error, setError] = useState('')
   const statusId = useId()
@@ -27,8 +35,9 @@ export function ContactForm({ workshopTitle }: ContactFormProps) {
       email: String(data.get('email') || ''),
       message: String(data.get('message') || ''),
       website: String(data.get('website') || ''),
-      // From inquire CTA prop — not editable in the UI.
+      // From inquire CTA / partner page — not editable in the UI.
       workshopTitle: workshopTitle || '',
+      topic: topic || '',
     }
 
     try {
@@ -101,6 +110,7 @@ export function ContactForm({ workshopTitle }: ContactFormProps) {
           required
           aria-required="true"
           aria-describedby={disclaimerId}
+          defaultValue={defaultMessage}
         />
       </div>
       <div className="hp" aria-hidden="true">

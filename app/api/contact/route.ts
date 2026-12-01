@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { Resend } from 'resend'
+import { partnerInquiryPrefill } from '@/lib/partner-inquiry'
 import { rateLimit } from '@/lib/rate-limit'
 
 export const dynamic = 'force-dynamic'
@@ -12,6 +13,8 @@ const contactSchema = z.object({
   message: z.string().trim().min(1, 'message is required').max(5000),
   /** Workshop inquire CTA context — admin email only. */
   workshopTitle: z.string().trim().max(200).optional(),
+  /** Partner-page topic (`partner-weddings`) — admin email only. */
+  topic: z.string().trim().max(80).optional(),
   /** Honeypot — must be empty. */
   website: z.string().optional(),
 })
@@ -92,18 +95,24 @@ export async function POST(req: Request) {
     data.workshopTitle && data.workshopTitle.length > 0
       ? data.workshopTitle
       : null
+  const inquiry = partnerInquiryPrefill(data.topic)
 
   try {
+    const subject = inquiry
+      ? `${inquiry.emailLabel} — ${data.firstName} ${data.lastName}`
+      : workshopTitle
+        ? `Workshop inquiry — ${workshopTitle} — ${data.firstName} ${data.lastName}`
+        : `Consultation request — ${data.firstName} ${data.lastName}`
+
     const result = await resend.emails.send({
       from,
       to: [to],
       replyTo: data.email,
-      subject: workshopTitle
-        ? `Workshop inquiry — ${workshopTitle} — ${data.firstName} ${data.lastName}`
-        : `Consultation request — ${data.firstName} ${data.lastName}`,
+      subject,
       text: [
         `Name: ${data.firstName} ${data.lastName}`,
         `Email: ${data.email}`,
+        ...(inquiry ? [`Topic: ${inquiry.topic}`, `Offer: ${inquiry.emailLabel}`] : []),
         ...(workshopTitle ? [`Workshop: ${workshopTitle}`] : []),
         '',
         'Message:',

@@ -12,7 +12,9 @@
     "audit:schema": "tsx scripts/audit-schema-drift.ts",
     "test:revalidate": "tsx scripts/verify-revalidate.ts",
     "test:timezone": "tsx scripts/timezone-assertion.ts",
-    "test:cutoff": "tsx scripts/test-registration-cutoff.ts"
+    "test:cutoff": "tsx scripts/test-registration-cutoff.ts",
+    "test:partner-webhook": "tsx scripts/test-partner-webhook-noop.ts",
+    "seed:partner-weddings": "node scripts/seed-partner-page-weddings.mjs"
   },
   "dependencies": {
     "@sanity/client": "7.25.0",

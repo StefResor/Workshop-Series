@@ -12,6 +12,7 @@ const HIDDEN_TYPES = new Set([
   'workshopSession',
   'series',
   'registration',
+  'partnerPage',
   ...SINGLETONS,
 ])
 
@@ -131,6 +132,16 @@ export const structure: StructureResolver = (S) =>
                     ]),
                 ),
             ]),
+        ),
+      S.divider(),
+      S.listItem()
+        .title('Partner pages')
+        .id('partner-pages')
+        .schemaType('partnerPage')
+        .child(
+          S.documentTypeList('partnerPage')
+            .title('Partner pages')
+            .defaultOrdering([{ field: 'title', direction: 'asc' }]),
         ),
       S.divider(),
       ...S.documentTypeListItems().filter((item) => {

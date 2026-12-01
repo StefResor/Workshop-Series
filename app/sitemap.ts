@@ -14,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     sanityFetch<Pick<Policy, 'slug'>[]>(footerPoliciesQuery).catch(() => []),
   ])
 
+  // partnerPage / /partners/* stay out of the sitemap on purpose (unlisted).
   const staticRoutes: MetadataRoute.Sitemap = [
     '',
     '/about',

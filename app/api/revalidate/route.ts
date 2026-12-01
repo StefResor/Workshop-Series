@@ -89,6 +89,11 @@ export function targetsForDoc(body: WebhookBody): RevalidateTarget[] {
       ]
     }
 
+    case 'partnerPage': {
+      if (!slug) return []
+      return [{ kind: 'path' as const, path: `/partners/${slug}` }]
+    }
+
     case 'service':
       return ['/', '/approach', '/fees'].map((path) => ({
         kind: 'path' as const,
