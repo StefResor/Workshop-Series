@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { ContactForm } from '@/components/ContactForm'
+import { partnerInquiryPrefill } from '@/lib/partner-inquiry'
 import { buildPageMetadata } from '@/lib/seo'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -12,12 +13,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 type ContactPageProps = {
-  searchParams: Promise<{ workshop?: string }>
+  searchParams: Promise<{ workshop?: string; topic?: string }>
 }
 
 export default async function ContactPage({ searchParams }: ContactPageProps) {
   const params = await searchParams
   const workshopTitle = params.workshop?.trim().slice(0, 200) || undefined
+  const inquiry = partnerInquiryPrefill(params.topic?.trim().slice(0, 80))
 
   return (
     <>
@@ -33,7 +35,11 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
         <h2 id="contact-form-heading" className="visually-hidden">
           Consultation request form
         </h2>
-        <ContactForm workshopTitle={workshopTitle} />
+        <ContactForm
+          workshopTitle={workshopTitle}
+          topic={inquiry?.topic}
+          defaultMessage={inquiry?.message}
+        />
       </section>
     </>
   )

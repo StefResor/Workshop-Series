@@ -153,6 +153,49 @@ export type CatalogueSession = Pick<
   | 'isPast'
 >
 
+export type PartnerWorkshop = {
+  _key?: string
+  label: string
+  topics?: string[]
+  durationMinutes?: number
+  format?: string
+  paymentLinkUrl?: string
+}
+
+export type PartnerStep = {
+  _key?: string
+  title: string
+  body?: string
+}
+
+export type PartnerPage = {
+  _id: string
+  title: string
+  slug: string
+  isActive?: boolean
+  eyebrow?: string
+  headline: string
+  subhead?: string
+  lede?: string
+  workshops: PartnerWorkshop[]
+  workshopsNote?: string
+  whoItsFor?: string
+  steps?: PartnerStep[]
+  partnerRate: number
+  standardRate?: number
+  minPeople: number
+  pricingNotes?: string[]
+  partnerHeading?: string
+  partnerBody?: string
+  facilitatorBio?: string
+  disclaimer?: string
+  ctaLabel?: string
+  hasFlyer?: boolean
+  flyerFilename?: string
+  seoTitle?: string
+  seoDescription?: string
+}
+
 export type CatalogueTopic = {
   _id: string
   title: string

@@ -3,6 +3,7 @@ import Stripe from "stripe";
 import { Resend } from "resend";
 import { client as sanity } from "@/sanity/lib/client";
 import { sessionHasClosed } from "@/lib/catalogue";
+import { isNonWorkshopCheckout } from "@/lib/stripe-checkout";
 import { createRegistration, voidRegistrations } from "@/lib/registrations";
 import { renderConfirmation } from "@/lib/email/workshop-confirmation";
 import { workshopIcsPath, workshopPath } from "@/lib/workshop-paths";
@@ -168,6 +169,16 @@ async function handlePurchase(
   session: Stripe.Checkout.Session,
   testMode: boolean,
 ) {
+  // Partner Payment Links (offer=wedding-partner, no workshop_slug) and any
+  // other checkout without a session slug: 200, log, write nothing.
+  // Throwing here used to 500 — Stripe retries for days and emails warnings.
+  if (isNonWorkshopCheckout(session.metadata)) {
+    console.info(
+      `[stripe] Non-workshop checkout — no-op ${session.id} offer=${session.metadata?.offer ?? "none"}`,
+    );
+    return;
+  }
+
   const email = session.customer_details?.email;
   if (!email) {
     console.error("[stripe] No email on session", session.id);

@@ -2,6 +2,7 @@ import { workshopTopic } from './workshop-topic'
 import { workshopSession } from './workshop-session'
 import { service } from './service'
 import { page } from './page'
+import { partnerPage } from './partner-page'
 import { siteSettings } from './siteSettings'
 import { emailSignup } from './emailSignup'
 import { policy } from './policy'
@@ -13,6 +14,7 @@ export const schemaTypes = [
   workshopSession,
   service,
   page,
+  partnerPage,
   siteSettings,
   emailSignup,
   policy,

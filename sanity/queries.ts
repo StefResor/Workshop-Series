@@ -267,3 +267,54 @@ export const workshopsForStaticParamsQuery = `*[${PUBLIC_BOOKABLE} && defined(sl
   "slug": slug.current,
   "series": series->slug.current
 }`
+
+/** Unlisted audience pages. Inactive docs 404 — do not drop the isActive filter. */
+export const partnerPageBySlugQuery = `*[
+  _type == "partnerPage" &&
+  slug.current == $slug &&
+  isActive == true
+][0] {
+  _id,
+  title,
+  "slug": slug.current,
+  isActive,
+  eyebrow,
+  headline,
+  subhead,
+  lede,
+  workshops[] {
+    _key,
+    label,
+    topics,
+    durationMinutes,
+    format,
+    paymentLinkUrl
+  },
+  workshopsNote,
+  whoItsFor,
+  steps[] { _key, title, body },
+  partnerRate,
+  standardRate,
+  minPeople,
+  pricingNotes,
+  partnerHeading,
+  partnerBody,
+  facilitatorBio,
+  disclaimer,
+  ctaLabel,
+  "hasFlyer": defined(flyer.asset),
+  "flyerFilename": flyer.asset->originalFilename,
+  seoTitle,
+  seoDescription
+}`
+
+export const partnerFlyerBySlugQuery = `*[
+  _type == "partnerPage" &&
+  slug.current == $slug &&
+  isActive == true &&
+  defined(flyer.asset)
+][0] {
+  "url": flyer.asset->url,
+  "filename": flyer.asset->originalFilename,
+  "mimeType": flyer.asset->mimeType
+}`
