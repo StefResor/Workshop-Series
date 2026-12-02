@@ -40,6 +40,7 @@ const doc = {
   isActive: true,
   eyebrow: 'The Connection Workshop · Wedding Partners',
   headline: 'For Better Relationships',
+  audienceLine: 'For wedding planners',
   subhead: 'Practical skills for the best day of your life.',
   lede: 'A two-part relationship skills workshop for the people who make up your wedding community. Weddings bring together families, friends, and a whirlwind of emotions. These sessions offer practical tools for communicating effectively, navigating difficult emotions, and handling disagreements constructively.',
   workshops: [

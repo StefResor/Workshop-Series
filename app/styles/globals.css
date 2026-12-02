@@ -2766,11 +2766,20 @@ textarea {
 }
 
 /* ——— Unlisted partner offer pages ——— */
-.partner-subhead {
+.partner-audience {
   margin-top: 18px;
-  max-width: 36em;
-  font-size: var(--text-body);
-  line-height: 1.5;
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--vermillion);
+}
+
+.partner-subhead {
+  margin-top: 12px;
+  max-width: 28em;
+  font-size: clamp(17px, 1.7vw, 20px);
+  font-weight: 600;
+  line-height: 1.4;
   color: var(--ink);
 }
 

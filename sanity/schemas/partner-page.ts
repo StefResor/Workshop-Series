@@ -54,15 +54,25 @@ export const partnerPage = defineType({
       title: 'Headline',
       type: 'string',
       group: 'content',
-      description: 'Main title on the page.',
+      description:
+        'Main title on the page. The last word wraps onto its own line (e.g. For Better / Relationships).',
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'audienceLine',
+      title: 'Audience line',
+      type: 'string',
+      group: 'content',
+      description:
+        'Short orange line under the headline. Example: For wedding planners.',
     }),
     defineField({
       name: 'subhead',
       title: 'Subhead',
       type: 'string',
       group: 'content',
-      description: 'One line under the headline.',
+      description:
+        'Bold line under the audience line. Example: Practical skills for the best day of your life.',
     }),
     defineField({
       name: 'lede',

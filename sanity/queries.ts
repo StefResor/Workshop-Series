@@ -280,6 +280,7 @@ export const partnerPageBySlugQuery = `*[
   isActive,
   eyebrow,
   headline,
+  audienceLine,
   subhead,
   lede,
   workshops[] {

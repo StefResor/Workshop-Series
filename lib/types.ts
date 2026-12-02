@@ -175,6 +175,7 @@ export type PartnerPage = {
   isActive?: boolean
   eyebrow?: string
   headline: string
+  audienceLine?: string
   subhead?: string
   lede?: string
   workshops: PartnerWorkshop[]
