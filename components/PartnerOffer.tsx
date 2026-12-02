@@ -15,6 +15,20 @@ function paragraphs(body?: string) {
     .filter(Boolean)
 }
 
+/** Last word of a 3+ word headline sits on its own line. */
+function wrapHeadline(headline: string) {
+  const parts = headline.trim().split(/\s+/).filter(Boolean)
+  if (parts.length < 3) return headline
+  const last = parts.pop() as string
+  return (
+    <>
+      {parts.join(' ')}
+      <br />
+      {last}
+    </>
+  )
+}
+
 function dollars(n: number) {
   if (!Number.isFinite(n)) return ''
   return `$${Number.isInteger(n) ? n : n.toFixed(2)}`
@@ -81,7 +95,10 @@ export function PartnerOffer({
     <article className="partner-offer">
       <header className="page-hero">
         {page.eyebrow ? <span className="kicker">{page.eyebrow}</span> : null}
-        <h1>{page.headline}</h1>
+        <h1>{wrapHeadline(page.headline)}</h1>
+        {page.audienceLine ? (
+          <p className="partner-audience">{page.audienceLine}</p>
+        ) : null}
         {page.subhead ? <p className="partner-subhead">{page.subhead}</p> : null}
         {paragraphs(page.lede).map((p) => (
           <p className="lede" key={p.slice(0, 48)}>
